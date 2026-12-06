@@ -38,9 +38,11 @@ Entre as 951.073 associadas na união do teste, 20,4\% foram exclusivas do AE, 3
 
 Na transição de dezembro, a união reuniu 40.701 associadas (recall de 28,26\%). O IF predominou entre as associadas exclusivas no teste e o AE, em dezembro.
 
-A contribuição dos conjuntos deve ser lida em conjunto com a ordenação sob orçamento igual.
+O IF apresentou maior ROC-AUC e AP nos seis recortes. Ao reservar o primeiro 1\% de cada fila para inspeção, porém, o AE concentrou mais transações associadas em quatro recortes (Tabela~\ref{tab:associacao}).
+
 \input{tabelas/associacao}
-A Tabela~\ref{tab:associacao} reúne ROC-AUC, AP e precision nos 1\% maiores escores. O IF apresentou maior ROC-AUC e AP nos seis recortes, enquanto o AE liderou P@1\% em quatro deles. No teste, sua ROC-AUC foi 0,9481, contra 0,7690 do AE, e sua AP, 0,2067, contra 0,0866. Sob o orçamento relativo de 2.410.204 transações, o IF priorizou 705.170 associadas e o AE, 196.885: precision de 29,26\% e 8,17\%, respectivamente. Os lifts foram 15,74 e 4,39. Esse orçamento dimensiona a triagem relativa e requer capacidade operacional própria para inspeção.
+
+No teste, a ROC-AUC do IF foi 0,9481, contra 0,7690 do AE, e sua AP, 0,2067, contra 0,0866. Sob o orçamento relativo de 2.410.204 transações, o IF priorizou 705.170 associadas e o AE, 196.885: precision de 29,26\% e 8,17\%, respectivamente. Os lifts foram 15,74 e 4,39. Esse orçamento dimensiona a triagem relativa e requer capacidade operacional própria para inspeção.
 
 \begin{figure}[htbp]
 \centering
@@ -51,14 +53,16 @@ A Tabela~\ref{tab:associacao} reúne ROC-AUC, AP e precision nos 1\% maiores esc
 
 No estresse, a AP do IF permaneceu superior (0,0349 frente a 0,0286), assim como a ROC-AUC (0,8822 frente a 0,6309). Entretanto, nos 1\% maiores escores, o AE concentrou 7,12\% de associadas, e o IF, 1,71\%, para prevalência de 0,876\%. O AE priorizou 26.492 associadas nesse orçamento, contra 6.371 do IF. A Figura~\ref{fig:curvas} evidencia que as curvas Precision-Recall podem favorecer métodos diferentes em regiões distintas de recall. A AP resume a ordenação em seu conjunto; a precision sob orçamento fixo descreve uma decisão operacional específica.
 
-\begin{figure}[htbp]
+A Figura~\ref{fig:orcamento} mostra como a escolha do modelo muda mesmo quando o período permanece fixo. No teste, reduzir o orçamento de 1\% para 0,1\% inverteu a ordem: nas primeiras 241.021 vagas, o AE atingiu precision de 4,38\% e o IF, de 0,61\%, abaixo da prevalência de 1,859\%.
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{imagens/orcamento-investigacao.pdf}
-\caption{Precision da associação MEV em quatro orçamentos fixos do ranking. Linhas tracejadas indicam a prevalência. O mesmo percentual seleciona a mesma quantidade de transações para ambos os modelos em cada recorte.}
+\caption{No teste, o AE lidera no primeiro 0,1\% da fila e o IF nos três orçamentos maiores. De 10 a 31 de dezembro, o AE lidera nos quatro orçamentos. As linhas tracejadas indicam a prevalência em cada período.}
 \label{fig:orcamento}
 \end{figure}
 
-No teste, o AE concentrou mais associadas no orçamento de 0,1\% (4,38\% ante 0,61\% do IF, para $k=241.021$). Nesse ponto, a precision do IF ficou abaixo da prevalência de 1,859\%. O IF liderou em 0,5\%, 1\% e 5\%. Na janela de 10 a 31 de dezembro, o AE liderou nos quatro orçamentos: sua precision foi de 18,10\% ante 0,16\% do IF em 0,1\%, e de 3,33\% ante 3,04\% em 5\% (Figura~\ref{fig:orcamento}). No teste, a precision do AE subiu de 4,38\% em 0,1\% para 14,77\% em 5\%. A concentração da associação histórica depende de quanto do ranking se investiga.
+O IF liderou em 0,5\%, 1\% e 5\% no teste. Já entre 10 e 31 de dezembro, a vantagem do AE foi maior na fila mais curta (18,10\% ante 0,16\% em 0,1\%) e diminuiu à medida que a fila cresceu (3,33\% ante 3,04\% em 5\%).
 
 No teste, os três maiores remetentes respondiam por 92,24\% das associadas. Excluído o maior, a P@1\% caiu de 29,26\% para 10,45\% no IF e de 8,17\% para 3,61\% no AE. Excluídos os três maiores, a prevalência caiu de 1,86\% para 0,15\% e a P@1\% para 0,62\% e 0,45\%, respectivamente. Mesmo após essa exclusão, a proporção de associadas no primeiro 1\% do IF foi cerca de quatro vezes a prevalência na população restante. Nesse cenário, o macro recall em 1\% foi de 3,98\% no AE e 1,14\% no IF, com recuperação em 22 e 15 dos 52 remetentes ativos. No estresse de dezembro, a vantagem do AE no primeiro 1\% dependia dos remetentes dominantes. Excluídos os três mais frequentes, o IF passou à frente em P@1\% (1,08\% contra 0,52\%), enquanto o AE manteve maior macro recall (8,84\% contra 1,33\%). Assim, o modelo que concentra mais transações associadas pode recuperar uma fração menor das operações do remetente médio.
 

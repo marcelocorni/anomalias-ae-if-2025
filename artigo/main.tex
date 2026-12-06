@@ -12,6 +12,7 @@ Heder Soares Bernardino\inst{1}, Alex Borges Vieira\inst{1}}
 Universidade Federal de Juiz de Fora (UFJF) -- Juiz de Fora, MG, Brasil
 \email{marcelo.corni@estudante.ufjf.br, saulo.moraes@ufjf.br}
 \email{heder.bernardino@ufjf.br, alex.borges@ufjf.br}}
+\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.85}
@@ -25,10 +26,10 @@ Universidade Federal de Juiz de Fora (UFJF) -- Juiz de Fora, MG, Brasil
 
 
 \begin{abstract}
-Monitoring Ethereum requires choosing which transactions to investigate after execution. When only a fraction can be inspected, the choice of ranking determines which activities receive attention. We compare two ways of ranking 523.9 million transactions recorded in 2025 by how unusual their execution characteristics are: an Autoencoder (AE) and an Isolation Forest (IF). We assess each ranking against historical sender associations with maximal extractable value (MEV) bots. We ranked each period retrospectively and selected its top 1\% under each model. From July to November, 29.26\% of the transactions selected by IF came from associated senders, compared with 8.17\% for AE. From December 10 to 31, AE led at the same fraction, with 7.12\% versus 1.71\% for IF.
+Which Ethereum transactions should be inspected first when only a fraction of those already executed can be examined? We use an Autoencoder (AE) and an Isolation Forest (IF) to rank 523.9 million transactions recorded in 2025. For each period, we retrospectively measure the share of transactions from senders historically associated with maximal extractable value (MEV) bots among the highest scores. From July to November, IF ranked more transactions from associated senders in the top 1\% (29.26\% versus 8.17\% for AE). Narrowing the budget to the top 0.1\% of the same transactions reversed the result: 4.38\% for AE versus 0.61\% for IF. The model with higher Average Precision over the full ranking thus yielded fewer associated transactions in the shortest queue examined.
 \end{abstract}
 \begin{resumo}
-Monitorar a Ethereum exige escolher quais transações investigar após a execução. Quando só uma fração pode ser examinada, a ordem de prioridade determina quais atividades recebem atenção. Comparamos duas formas de ordenar 523,9 milhões de transações registradas em 2025 pelo quanto suas características de execução fogem ao padrão: Autoencoder (AE) e Isolation Forest (IF). Avaliamos cada ordenação pela associação histórica dos remetentes a bots que exploram oportunidades de extração de valor (MEV). Em cada período, ordenamos as transações retrospectivamente e selecionamos o 1\% de maior escore de cada modelo. De julho a novembro, 29,26\% das transações selecionadas pelo IF vieram de remetentes associados, frente a 8,17\% no AE. De 10 a 31 de dezembro, ao selecionar a mesma fração, o AE passou à frente, com 7,12\% contra 1,71\% do IF.
+Quais transações da Ethereum investigar primeiro quando só é possível examinar uma fração das operações já executadas? Usamos um Autoencoder (AE) e um Isolation Forest (IF) para ordenar 523,9 milhões de transações registradas em 2025. Em cada período, medimos retrospectivamente a proporção de transações de remetentes historicamente associados a bots que exploram oportunidades de valor máximo extraível (MEV) entre as de maior escore. De julho a novembro, o IF concentrou mais transações desses remetentes no primeiro 1\% do ranking (29,26\% contra 8,17\% no AE). Ao restringir o orçamento ao primeiro 0,1\% das mesmas transações, a ordem se inverteu: 4,38\% no AE e 0,61\% no IF. Assim, o modelo com maior Average Precision no período recuperou menos transações associadas na fila mais curta examinada.
 \end{resumo}
 \input{secoes/introducao}
 \input{secoes/trabalhos-relacionados}
