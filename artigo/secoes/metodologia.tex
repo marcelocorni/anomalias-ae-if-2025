@@ -24,9 +24,9 @@ Os nove atributos logarítmicos recebem a transformação robusta $z_j=(\ell(x_j
 
 \subsection{Modelos e procedência dos hiperparâmetros}
 \label{sec:hiperparametros}
-Os parâmetros foram selecionados anteriormente na dissertação, em 5\% dos blocos completos: treino de abril a dezembro de 2024 e validação de janeiro a abril de 2025. A grade combinou três arquiteturas, duas taxas de aprendizado e dois valores de weight decay para o AE; para o IF, três quantidades de árvores e quatro tamanhos de amostra por árvore. Foram 12 candidatos por algoritmo, avaliados em cinco representações, totalizando 120 ajustes de busca. O critério foi a maior média das cinco APs na coorte de validação semântica, definida por rótulos de transação e exclusão dos conflitos do protocolo anterior. A seleção anterior empregou esses rótulos semânticos. Neste estudo, AE e IF foram ajustados sem rótulos.
+Adotamos os hiperparâmetros selecionados em estudo anterior \cite{Alves2026}, com 5\% dos blocos: treino de abril a dezembro de 2024 e validação de janeiro a abril de 2025. Para cada algoritmo, a seleção comparou 12 configurações em cinco representações e escolheu a maior AP média entre as cinco, usando rótulos semânticos de transações.
 
-Transferimos o vencedor global de cada algoritmo e realizamos um novo ajuste na representação B (Tabela~\ref{tab:hiperparametros}). A validação anterior de janeiro a abril coincide com o período de treino deste artigo; junho e julho--novembro não entram no critério da busca anterior. A transferência fixa uma configuração comum à comparação, sem nova seleção específica para B pelo Label Cloud ou pelos resultados do teste.
+Neste estudo, ajustamos cada modelo sem rótulos, com a configuração escolhida e os 21 atributos da Tabela~\ref{tab:atributos}. A validação anterior coincide com nosso período de treino. O Label Cloud e os dados de calibração e teste deste artigo ficaram fora da escolha dos hiperparâmetros (Tabela~\ref{tab:hiperparametros}).
 
 \input{tabelas/hiperparametros}
 O erro de reconstrução é usado para detectar observações atípicas em outras aplicações \cite{Sakurada2014}. O AE possui arquitetura $21\!\to\!16\!\to\!8\!\to\!4\!\to\!8\!\to\!16\!\to\!21$, LeakyReLU de inclinação 0,1 e saída linear. Emprega AdamW, learning rate $3\times10^{-4}$, weight decay zero, lotes de 65.536 e precisão mista na GPU. A reserva interna segue $r\bmod10=0$, dentro de janeiro--abril, e os demais registros ajustam os pesos. São transações do mesmo período, não uma separação por remetentes ou blocos independentes. O limite é 200 épocas, com early stopping após 12 épocas sem melhora superior a $10^{-5}$ na perda interna. O estado aceito por esse critério produz o escore MSE:
@@ -43,7 +43,7 @@ O CSV histórico do Etherscan Label Cloud~\cite{EtherscanLabels} contém 3.913 l
 
 Na avaliação positiva--não rotulada, uma transação recebe o vínculo histórico quando seu remetente pertence a esse conjunto. As demais transações permanecem sem rótulo de associação. As métricas calculadas em relação a esse vínculo quantificam a recuperação e a concentração de transações associadas no ranking. A verificação de ataques individuais requer evidência semântica.
 
-Em cada recorte, um remetente é ativo se enviou ao menos uma transação associada. Ordenamos esses remetentes por frequência e dividimos a soma das contagens dos 10 ou 100 mais frequentes pelo total de associadas do recorte. Quando há menos de 100 ativos, o top-100 abrange todos.
+Em cada recorte, um remetente é ativo se enviou ao menos uma transação associada. Ordenamos esses remetentes por frequência e dividimos a soma das contagens dos 10 ou 100 mais frequentes pelo total de associadas do recorte.
 
 Seja $M$ o conjunto de associadas. Calculamos $A\cap M$, $I\cap M$, $(A\cap I)\cap M$ e $(A\cup I)\cap M$, com suas parcelas exclusivas. A concentração na interseção divide o número de associadas por $|A\cap I|$; a composição do gráfico divide cada parcela por $|(A\cup I)\cap M|$. Os denominadores respondem a questões distintas.
 

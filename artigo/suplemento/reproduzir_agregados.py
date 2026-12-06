@@ -55,13 +55,12 @@ def tables(data, concentration):
             LABELS[window], str(row["remetentes_ativos"]),
             f'{row["associadas"]:,}'.replace(",", "."),
             number(100 * row["top_10"]["fracao_das_associadas"]),
-            number(100 * row["top_100"]["fracao_das_associadas"]),
         ])
     write_table(
         ROOT / "tabelas/concentracao-remetentes.tex",
         r"Concentração das transações associadas a \texttt{mev\_bot} por remetente.",
-        "tab:concentracao-remetentes", "lrrrr",
-        r"Recorte & Ativos & Associadas & Top-10 (\%) & Top-100 (\%)", rows,
+        "tab:concentracao-remetentes", "lrrr",
+        r"Recorte & Ativos & Associadas & Top-10 (\%)", rows,
     )
     window = data["windows"]["teste"]
     associated = data["mev_intersections"]["windows"]["teste"]["thresholds"]["q995"]
