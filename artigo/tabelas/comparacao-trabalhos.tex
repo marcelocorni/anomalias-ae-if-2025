@@ -1,19 +1,22 @@
 \begin{table}[htbp]
 \centering\small
-\caption{Posicionamento do estudo em relação às abordagens aplicadas à Ethereum.}
+\caption{O que cada estudo sobre Ethereum e MEV procura identificar ou explicar.}
 \label{tab:comparacao-trabalhos}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.47\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Trabalho & Unidade ou foco & Abordagem e relação com este estudo \\
+Estudo & Objeto e objetivo \\
 \midrule
-\cite{Farrugia2020} & Contas ilícitas & Classificação supervisionada por atributos agregados de contas e histórico. \\
-\cite{Podgorelec2020} & Assinatura de transações & Detecção personalizada associada à decisão de assinatura. \\
-\cite{Torres2021} & Padrões de front-running & Identificação empírica de inserção, deslocamento e supressão. \\
-\cite{Yao2025Mecon} & Endereços & Classificação de atividade MEV por grafos. \\
-\cite{Naik2026Agreement} & Heurísticas MEV & Concordância e custo de heurísticas por categoria. \\
-\cite{Chaudhary2026Multisig} & Transações multisig & Triagem pós-execução com LightGBM e validação temporal. \\
-Este artigo & Transações individuais & AE e IF com parâmetros pré-selecionados, avaliação temporal, concordância e associação MEV. \\
+\cite{Mascarenhas2020} & Dinâmica da rede de transações. \\
+\cite{Sousa2020} & Relação entre taxas e tempo até inclusão. \\
+\cite{Farrugia2020} & Identificação de contas ilícitas. \\
+\cite{Podgorelec2020} & Apoio à decisão individual de assinatura. \\
+\cite{Daian2020} & Disputa entre bots pela ordem das operações. \\
+\cite{Eskandari2020,Torres2021} & Taxonomia e identificação empírica de padrões de \textit{front-running}. \\
+\cite{Heimbach2023,Campos2025} & Produção de blocos e sua relação com a atividade MEV e os ataques \textit{sandwich}. \\
+\cite{Zhang2024FRAD,Li2024Geth} & Classificação de \textit{front-running} e detecção de \textit{sandwich} no cliente de execução. \\
+\cite{Yao2025Mecon,Naik2026Agreement} & Atividade MEV em grafos de endereços e comparação de heurísticas por categoria. \\
+\cite{Chaudhary2026Multisig} & Triagem de transações multissignatura com validação temporal. \\
+Este artigo & Priorização de transações executadas segundo a capacidade de inspeção de cada período. \\
 \bottomrule
 \end{tabularx}
 \end{table}
